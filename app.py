@@ -95,10 +95,7 @@ def tokenize_words(text: str) -> tuple[list[str], list[str]]:
 
 
 def tokenize_subwords(text: str) -> list[str]:
-    """
-    Use Hugging Face BertPreTokenizer + pure-Python WordPiece-style subword splitting
-    to show transformer subword tokenization reliably without PyTorch DLL dependencies.
-    """
+
     pre_tokens = [piece.lower() for piece, _ in _bert_pre_tokenizer.pre_tokenize_str(text)]
     subwords: list[str] = []
     suffixes = ("ization", "ation", "ingly", "edly", "ment", "ness", "able", "ible", "ing", "ers", "ies", "ied", "ly", "ed", "es", "s")
@@ -126,12 +123,7 @@ def normalize_rows(matrix: np.ndarray) -> np.ndarray:
 
 
 def encode_with_sentence_transformer(sentences: list[str]) -> tuple[np.ndarray, str]:
-    """
-    Produce sentence embeddings in priority order:
-    1) Hugging Face SentenceTransformer Inference API via HF_TOKEN from .env
-    2) Local sentence-transformers library (if PyTorch DLLs are allowed by OS)
-    3) Local NLTK Token-Vector TF-IDF Semantic Matrix in NumPy (zero-network fallback)
-    """
+
     hf_token = get_valid_hf_token()
     if hf_token:
         try:
@@ -194,7 +186,7 @@ def encode_with_sentence_transformer(sentences: list[str]) -> tuple[np.ndarray, 
 
 
 def summarize_text(text: str, sentence_count: int = 3, mode: str = "fixed") -> dict[str, Any]:
-    """Run tokenization, vector embedding, cosine similarity ranking, and MMR summarization."""
+
     sentences = tokenize_sentences(text)
     if not sentences:
         raise ValueError("Please enter some text before summarizing.")
@@ -235,11 +227,11 @@ def summarize_text(text: str, sentence_count: int = 3, mode: str = "fixed") -> d
             },
         }
 
-    # Document centroid embedding represents core topic meaning
+
     doc_vec = np.mean(embeddings, axis=0, keepdims=True)
     doc_vec = normalize_rows(doc_vec)[0]
 
-    # Cosine similarity between each sentence embedding and document centroid
+ 
     centroid_sims = embeddings @ doc_vec
     pairwise_sims = embeddings @ embeddings.T
 
@@ -249,7 +241,6 @@ def summarize_text(text: str, sentence_count: int = 3, mode: str = "fixed") -> d
         else max(1, min(sentence_count, len(sentences)))
     )
 
-    # Maximal Marginal Relevance (MMR) balances semantic relevance & diversity
     lambda_rel = 0.78
     selected_indices: list[int] = []
     remaining = list(range(len(sentences)))
