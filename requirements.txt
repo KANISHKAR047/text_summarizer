@@ -12,6 +12,15 @@
 #   pip install -r requirements.txt
 #   python app.py
 #   Open http://localhost:5001 in your browser.
+
+
+
+#this is made by hariharan
+
+
+
+
+
 #
 # ----------------------------------------------------------
 # Python Packages & Modules Used for Text Summarization
