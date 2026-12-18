@@ -1,11 +1,4 @@
-"""
-Python Text Summarizer using Sentence Transformers and Tokenization.
 
-Demonstrates NLP tokenization (NLTK + Hugging Face tokenizers) and Sentence
-Transformer semantic embeddings (via Hugging Face Inference API with HF_TOKEN,
-optional local SentenceTransformer, and pure NumPy TF-IDF cosine similarity + MMR
-fallback) inside a 100% pure-Python Flask localhost web application.
-"""
 
 from __future__ import annotations
 
